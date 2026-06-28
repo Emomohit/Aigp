@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIGP – All India GenZ Party | आवाज़ हमारी, बदलाव हमारा</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --deep-saffron: #E85D00;
+    --green: #138808;
+    --navy: #0A1628;
+    --white: #FEFEFE;
+    --gold: #D4A017;
+    --ash: #F4F1EC;
+    --charcoal: #1C1C1C;
+    --muted: #5A5A5A;
+    --tricolor-stripe: linear-gradient(to right, #FF6B00 33.3%, #FEFEFE 33.3%, #FEFEFE 66.6%, #138808 66.6%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* TRICOLOR TOP BAR */
+  .tribar {
+    height: 6px;
+    background: linear-gradient(to right, #FF6B00 33.3%, #FEFEFE 33.3%, #FEFEFE 66.6%, #138808 66.6%);
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo-emblem {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 14px;
+    color: #fff;
+    letter-spacing: -0.5px;
+    border: 2px solid var(--gold);
+  }
+  .nav-name {
+    display: flex; flex-direction: column; line-height: 1.1;
+  }
+  .nav-name .short { font-weight: 700; font-size: 18px; color: var(--gold); letter-spacing: 2px; }
+  .nav-name .full { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.5px; }
+  nav ul {
+    display: flex; gap: 32px; list-style: none;
+  }
+  nav ul a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--deep-saffron) !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 92vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(255,107,0,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(19,136,8,0.10) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,0,0.15);
+    border: 1px solid rgba(255,107,0,0.4);
+    color: var(--saffron);
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .hero-logo-big {
+    width: 110px; height: 110px;
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--gold) 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 32px;
+    color: #fff;
+    margin: 0 auto 32px;
+    border: 4px solid rgba(212,160,23,0.5);
+    box-shadow: 0 0 60px rgba(255,107,0,0.25);
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 span { color: var(--saffron); }
+  .hero-hindi {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 1.5vw, 19px);
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    line-height: 1.7;
+    margin: 0 auto 40px;
+    position: relative; z-index: 1;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--saffron);
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 4px;
+    font-weight: 700; font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--deep-saffron); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 14px 36px;
+    border-radius: 4px;
+    font-weight: 500; font-size: 15px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(212,160,23,0.1); }
+  .hero-triline {
+    width: 80px; height: 5px;
+    margin: 50px auto 0;
+    background: linear-gradient(to right, #FF6B00 33.3%, #FEFEFE 33.3%, #FEFEFE 66.6%, #138808 66.6%);
+    border-radius: 2px;
+    position: relative; z-index: 1;
+  }
+  .hero-stats {
+    display: flex; gap: 60px; justify-content: center; flex-wrap: wrap;
+    margin-top: 50px;
+    position: relative; z-index: 1;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-size: 28px; font-weight: 700; color: var(--saffron); }
+  .stat .label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; letter-spacing: 0.5px; }
+
+  /* SECTION COMMONS */
+  section { padding: 80px 5%; }
+  .section-tag {
+    display: inline-block;
+    background: var(--ash);
+    border-left: 3px solid var(--saffron);
+    color: var(--saffron);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* MANIFESTO */
+  .manifesto { background: var(--ash); }
+  .manifesto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .mani-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 28px;
+    border-top: 4px solid var(--saffron);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .mani-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .mani-card.green-top { border-top-color: var(--green); }
+  .mani-card.navy-top { border-top-color: var(--navy); }
+  .mani-card.gold-top { border-top-color: var(--gold); }
+  .mani-icon { font-size: 32px; margin-bottom: 14px; }
+  .mani-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .mani-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .mani-card ul { padding-left: 16px; margin-top: 10px; }
+  .mani-card ul li { font-size: 13px; color: var(--muted); margin-bottom: 5px; line-height: 1.5; }
+
+  /* NAMES SECTION */
+  .names-section { background: var(--navy); color: #fff; }
+  .names-section .section-title { color: #fff; }
+  .names-section .section-sub { color: rgba(255,255,255,0.6); }
+  .names-section .section-tag { background: rgba(255,107,0,0.15); border-left-color: var(--saffron); }
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .name-badge {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 20px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .name-badge:hover { background: rgba(255,107,0,0.12); border-color: rgba(255,107,0,0.4); }
+  .name-badge .badge-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--saffron);
+    margin-bottom: 6px;
+  }
+  .name-badge .badge-meaning {
+    font-size: 12px; color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+  .name-badge .badge-source {
+    font-size: 10px; color: var(--gold);
+    margin-top: 8px; letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+  .reclaim-box {
+    background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(19,136,8,0.15));
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 8px;
+    padding: 32px;
+    text-align: center;
+  }
+  .reclaim-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; color: #fff; margin-bottom: 10px;
+  }
+  .reclaim-box p { font-size: 15px; color: rgba(255,255,255,0.65); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+
+  /* SOLUTIONS */
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .sol-card {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 24px;
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .sol-card:hover { border-color: var(--saffron); box-shadow: 0 6px 24px rgba(255,107,0,0.1); }
+  .sol-num {
+    min-width: 40px; height: 40px;
+    background: var(--navy);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: var(--gold);
+    font-family: 'Playfair Display', serif;
+  }
+  .sol-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .sol-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ABOUT PARTY */
+  .about { background: var(--ash); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 768px) { .about-inner { grid-template-columns: 1fr; } }
+  .about-visual {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 48px 36px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: 'AIGP';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: -4px;
+  }
+  .about-logo-lg {
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 26px;
+    color: #fff;
+    margin: 0 auto 20px;
+    border: 3px solid rgba(212,160,23,0.5);
+  }
+  .about-visual h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 4px; }
+  .about-visual .sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 24px; letter-spacing: 1px; }
+  .about-triline { width: 60px; height: 4px; margin: 0 auto; background: linear-gradient(to right, #FF6B00 33.3%, #FEFEFE 33.3%, #FEFEFE 66.6%, #138808 66.6%); border-radius: 2px; }
+  .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .fact-box { background: rgba(255,255,255,0.07); border-radius: 6px; padding: 14px; }
+  .fact-box .f-num { font-size: 20px; font-weight: 700; color: var(--saffron); }
+  .fact-box .f-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .about-text .values { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .value-row { display: flex; gap: 14px; align-items: flex-start; }
+  .value-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--saffron); margin-top: 6px; flex-shrink: 0; }
+  .value-row.g .value-dot { background: var(--green); }
+  .value-row h4 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .value-row p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* JOIN */
+  .join {
+    background: var(--saffron);
+    color: #fff;
+    text-align: center;
+    padding: 80px 5%;
+  }
+  .join h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .join p { font-size: 17px; opacity: 0.88; max-width: 520px; margin: 0 auto 36px; line-height: 1.7; }
+  .join-form {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    max-width: 500px; margin: 0 auto;
+  }
+  .join-form input {
+    flex: 1; min-width: 200px;
+    padding: 14px 18px;
+    border-radius: 4px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    color: var(--charcoal);
+  }
+  .btn-dark {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 700; font-size: 14px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { background: #0d1f3c; }
+
+  /* FOOTER */
+  footer {
+    background: #06101F;
+    color: rgba(255,255,255,0.5);
+    padding: 40px 5%;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-logo .emblem-sm {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 10px; color: #fff;
+  }
+  .footer-logo span { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 12px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+  .tribar-footer { height: 4px; background: linear-gradient(to right, #FF6B00 33.3%, #FEFEFE 33.3%, #FEFEFE 66.6%, #138808 66.6%); }
+
+  /* TICKER */
+  .ticker {
+    background: var(--saffron);
+    overflow: hidden;
+    height: 36px;
+    display: flex; align-items: center;
+  }
+  .ticker-track {
+    display: flex;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker span {
+    font-size: 12px; font-weight: 600;
+    color: #fff;
+    padding: 0 40px;
+    letter-spacing: 0.5px;
+  }
+  .ticker span::before { content: '◆ '; font-size: 8px; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    .hero-stats { gap: 30px; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="tribar"></div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span>Roz Ka Gyan, Roz Ka Dayan</span>
+    <span>Andolan Jivi – Proud of It!</span>
+    <span>We're Not Anti-National, We're Pro-Future</span>
+    <span>Toolkit Gang? We Call It Awareness</span>
+    <span>Baal Buddhi Changing the Nation</span>
+    <span>GenZ Hai Toh Mumkin Hai</span>
+    <span>Jobs Not Jumla</span>
+    <span>AIGP – Awaz Hamari, Badlav Hamara</span>
+    <span>Roz Ka Gyan, Roz Ka Dayan</span>
+    <span>Andolan Jivi – Proud of It!</span>
+    <span>We're Not Anti-National, We're Pro-Future</span>
+    <span>Toolkit Gang? We Call It Awareness</span>
+    <span>Baal Buddhi Changing the Nation</span>
+    <span>GenZ Hai Toh Mumkin Hai</span>
+    <span>Jobs Not Jumla</span>
+    <span>AIGP – Awaz Hamari, Badlav Hamara</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-emblem">AIGP</div>
+    <div class="nav-name">
+      <span class="short">AIGP</span>
+      <span class="full">All India GenZ Party</span>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#names">Our Badges</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#join" class="nav-cta">Join AIGP</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇮🇳 Official Party of India's Generation Z</div>
+  <div class="hero-logo-big">AIGP</div>
+  <h1>All India <span>GenZ</span> Party</h1>
+  <div class="hero-hindi">आवाज़ हमारी, बदलाव हमारा</div>
+  <p class="hero-sub">
+    Founded by those who were called "Andolan Jivi", "Toolkit Gang", and "Tukde Tukde" — 
+    we turned every insult into a manifesto point. India's future belongs to us.
+  </p>
+  <div class="hero-btns">
+    <a href="#manifesto" class="btn-primary">Read Our Manifesto</a>
+    <a href="#solutions" class="btn-outline">Our Solutions</a>
+  </div>
+  <div class="hero-triline"></div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">37.5%</div><div class="label">of India is GenZ</div></div>
+    <div class="stat"><div class="num">₹0</div><div class="label">No Jumla Budget</div></div>
+    <div class="stat"><div class="num">2047</div><div class="label">Viksit by GenZ</div></div>
+    <div class="stat"><div class="num">∞</div><div class="label">Names Given to Us</div></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="section-tag">Manifesto 2024</div>
+  <h2 class="section-title">GenZ Ka Ghoshna Patra</h2>
+  <p class="section-sub">Our promises — no 56-inch chest, no 5 trillion dollar by 2024 — just real solutions for real problems that we, the youth, face every single day.</p>
+  <div class="manifesto-grid">
+    <div class="mani-card reveal">
+      <div class="mani-icon">💼</div>
+      <h3>Rozgar Guarantee Act</h3>
+      <p>Because "Mann Ki Baat" doesn't pay rent.</p>
+      <ul>
+        <li>Guaranteed first job within 6 months of graduation</li>
+        <li>₹15,000/month stipend for job-seekers</li>
+        <li>1 lakh govt jobs filled within 100 days — not 10 years</li>
+        <li>Paper-leak FIR within 24 hours, convicted in 6 months</li>
+      </ul>
+    </div>
+    <div class="mani-card green-top reveal">
+      <div class="mani-icon">🎓</div>
+      <h3>Free & Fair Education</h3>
+      <p>Because Viksit Bharat needs educated citizens, not indebted ones.</p>
+      <ul>
+        <li>Zero student loan interest till first employment</li>
+        <li>NEP implementation with student consultation</li>
+        <li>Government college fees frozen at 2020 levels</li>
+        <li>Anti-paper leak law with life imprisonment</li>
+      </ul>
+    </div>
+    <div class="mani-card navy-top reveal">
+      <div class="mani-icon">🧠</div>
+      <h3>Mental Health Bill</h3>
+      <p>The most neglected crisis of our generation.</p>
+      <ul>
+        <li>1 government counselor per 500 students</li>
+        <li>Mental health leave — legally protected</li>
+        <li>Free therapy sessions (8 per year) under Ayushman</li>
+        <li>Decriminalize seeking help without stigma</li>
+      </ul>
+    </div>
+    <div class="mani-card gold-top reveal">
+      <div class="mani-icon">📱</div>
+      <h3>Digital Rights Charter</h3>
+      <p>Internet Shutdown = Economic Shutdown. Stop it.</p>
+      <ul>
+        <li>Internet declared a fundamental right</li>
+        <li>No social media ban without Supreme Court order</li>
+        <li>Data privacy law with teeth (not just paper)</li>
+        <li>AI governance framework co-written by youth</li>
+      </ul>
+    </div>
+    <div class="mani-card reveal">
+      <div class="mani-icon">🌱</div>
+      <h3>Climate Action Now</h3>
+      <p>We inherited this planet. We refuse to burn it.</p>
+      <ul>
+        <li>50% renewable energy by 2035 — binding target</li>
+        <li>Green jobs in every district</li>
+        <li>Strict single-use plastic ban — actually enforced</li>
+        <li>Youth Climate Council with real decision-making power</li>
+      </ul>
+    </div>
+    <div class="mani-card green-top reveal">
+      <div class="mani-icon">⚖️</div>
+      <h3>Equality & Safety</h3>
+      <p>Every Indian deserves dignity — regardless of caste, gender, religion.</p>
+      <ul>
+        <li>Fast-track courts for gender violence: 90 day verdict</li>
+        <li>Uniform anti-discrimination law in workplaces</li>
+        <li>LGBTQ+ anti-discrimination protection</li>
+        <li>Caste census — truth before policy</li>
+      </ul>
+    </div>
+    <div class="mani-card navy-top reveal">
+      <div class="mani-icon">📰</div>
+      <h3>Free Press Guarantee</h3>
+      <p>Godi media out. Journalism in.</p>
+      <ul>
+        <li>Media ownership transparency act</li>
+        <li>No govt advertising to partisan outlets</li>
+        <li>Protection for whistleblowers & journalists</li>
+        <li>Press Freedom Index — quarterly public report</li>
+      </ul>
+    </div>
+    <div class="mani-card gold-top reveal">
+      <div class="mani-icon">💰</div>
+      <h3>Mehengai Manifesto</h3>
+      <p>Petrol, daal, onion — everything up. Salaries? Frozen.</p>
+      <ul>
+        <li>Inflation-indexed minimum wage — reviewed quarterly</li>
+        <li>Essential goods price cap under PDS</li>
+        <li>Student meal plan — ₹30/meal in colleges</li>
+        <li>GST removed from textbooks, sanitary products</li>
+      </ul>
+    </div>
+    <div class="mani-card reveal">
+      <div class="mani-icon">🏙️</div>
+      <h3>Smart Cities, Real Cities</h3>
+      <p>Not just billboards. Actual infrastructure.</p>
+      <ul>
+        <li>24×7 electricity in every village by 2027</li>
+        <li>Affordable urban housing for working youth</li>
+        <li>Functioning public transport in every city</li>
+        <li>Pothole-free roads — or CM pays from personal fund</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NAMES SECTION -->
+<section class="names-section" id="names">
+  <div class="section-tag">Our Badges of Honor</div>
+  <h2 class="section-title">Names They Gave Us 🏆</h2>
+  <p class="section-sub">Every insult from ruling party leaders was a compliment in disguise. We collected them all — and turned them into our manifesto. Thank you for the inspiration.</p>
+  <div class="names-grid">
+    <div class="name-badge reveal">
+      <div class="badge-name">"Andolan Jivi"</div>
+      <div class="badge-meaning">Those who live to protest. Yes — we live to fight injustice. Guilty as charged.</div>
+      <div class="badge-source">— Ruling Party Leaders, Parliament 2021</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Toolkit Gang"</div>
+      <div class="badge-meaning">Accused of using Google Docs. We use every tool available — information is power.</div>
+      <div class="badge-source">— Ruling Party IT Cell, February 2021</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Tukde Tukde Gang"</div>
+      <div class="badge-meaning">We question the government — apparently that means we want to break India. Interesting logic.</div>
+      <div class="badge-source">— Ruling Party Leaders, 2016 onwards</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Urban Naxals"</div>
+      <div class="badge-meaning">Educated, urban, vocal citizens who disagree. That's all. Apparently terrifying.</div>
+      <div class="badge-source">— Government Spokespersons, Multiple occasions</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Baal Buddhi"</div>
+      <div class="badge-meaning">"Childish minds." These childish minds built India's startup ecosystem, ISRO software, and Covid vaccines. You're welcome.</div>
+      <div class="badge-source">— Various Government Spokespersons</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Anti-National"</div>
+      <div class="badge-meaning">Used against anyone who asked uncomfortable questions. We keep asking. Proudly.</div>
+      <div class="badge-source">— Standard Government Rhetoric Template</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Pappu"</div>
+      <div class="badge-meaning">A slur turned meme. We adopted it. Every Pappu is someone's hero — and they passed their exams.</div>
+      <div class="badge-source">— Ruling Party Social Media Army</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Desh Ke Dushman"</div>
+      <div class="badge-meaning">Enemies of the nation — for demanding jobs, clean air, and fair elections. Bold claim.</div>
+      <div class="badge-source">— Various Political Rallies, 2019–2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Woke Brigade"</div>
+      <div class="badge-meaning">We believe in gender equality, climate change, and mental health. Apparently that's dangerous now.</div>
+      <div class="badge-source">— Pro-Government Media, 2022–24</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Sickulars"</div>
+      <div class="badge-meaning">We believe all Indians — Hindu, Muslim, Sikh, Christian — deserve equal rights. Call it what you want.</div>
+      <div class="badge-source">— Political Ecosystem, Widely Used</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Pressitutes"</div>
+      <div class="badge-meaning">Name for journalists who report facts. We stand with journalism. Fourth pillar. Non-negotiable.</div>
+      <div class="badge-source">— Pro-Government Supporters, Widely Used</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Lizard-Brained"</div>
+      <div class="badge-meaning">Our brains run on logic, data and empathy. Tera kya gaya? Nothing, apparently.</div>
+      <div class="badge-source">— Prime Time TV Debates, Various Channels</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Cockroach" 🪳</div>
+      <div class="badge-meaning">GenZ protesters were literally called cockroaches. We are everywhere. We multiply. And we survive every attempt to exterminate us. Proud cockroaches. 🪳✊</div>
+      <div class="badge-source">— Political Leaders, Student Protests 2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Nikkamme"</div>
+      <div class="badge-meaning">"Useless ones." Called useless by leaders who haven't created enough jobs for us to be useful in. The irony is loud.</div>
+      <div class="badge-source">— Political Rallies, 2023–24</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Paid Protesters"</div>
+      <div class="badge-meaning">Apparently we get paid to protest. We wish. We'd love that salary — since the actual job market isn't cooperating.</div>
+      <div class="badge-source">— Pro-Government Media, 2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Foreign Funded"</div>
+      <div class="badge-meaning">When Indians raise Indian issues, we're suddenly "foreign agents." Our only foreign funding is watching YouTube from a ₹9/day data plan.</div>
+      <div class="badge-source">— Government Spokespersons, 2023–24</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Misinformed Youth"</div>
+      <div class="badge-meaning">They say we're misinformed. We have 10 browser tabs open with government data disproving government claims. Who's misinformed?</div>
+      <div class="badge-source">— TV Anchors & Spokespersons, 2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Vibhishana"</div>
+      <div class="badge-meaning">Traitors to their own side — for asking uncomfortable questions. We prefer "honest citizens." Same thing, different vocabulary.</div>
+      <div class="badge-source">— Political Ecosystem, 2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Outsiders & Agents"</div>
+      <div class="badge-meaning">Students protesting on their own campus were called "outsiders." In their own college. On their own campus. Remarkable geography.</div>
+      <div class="badge-source">— Administration Officials, Campus Protests 2024</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Azaadi Gang"</div>
+      <div class="badge-meaning">We want freedom — freedom from unemployment, inflation, and paper leaks. Apparently wanting freedom in a democracy is suspicious now.</div>
+      <div class="badge-source">— Prime Time Debates, Multiple Occasions</div>
+    </div>
+    <div class="name-badge reveal">
+      <div class="badge-name">"Nasamajh Bachche"</div>
+      <div class="badge-meaning">"Foolish children." These foolish children built apps, cracked UPSC, launched startups and led India's Olympic contingent. Still foolish?</div>
+      <div class="badge-source">— Political Spokespersons, 2024</div>
+    </div>
+  </div>
+  <div class="reclaim-box">
+    <h3>We Reclaim Every Label 🚩</h3>
+    <p>Every name they gave us became a battle cry. We are the Andolan Jivis, the Toolkit Gang, the Baal Buddhis — and we are coming for the ballot box. <strong>Votes, not vitriol.</strong> The pen is mightier than the prime time anchor.</p>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="section-tag">Our 15-Point Action Plan</div>
+  <h2 class="section-title">Real Problems. Real Solutions.</h2>
+  <p class="section-sub">Not bullet trains for bullet points. Actual policy — written by GenZ, for GenZ, tested against reality.</p>
+  <div class="solutions-grid">
+    <div class="sol-card reveal"><div class="sol-num">01</div><div><h3>Paper Leak Zero Tolerance Act</h3><p>Life imprisonment for paper leak masterminds. Real-time exam monitoring. Re-exam within 30 days — guaranteed.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">02</div><div><h3>Startup India 2.0 — For Real</h3><p>₹5 lakh seed fund for any college student with a viable idea. No bureaucratic red tape. Single-window clearance in 7 days.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">03</div><div><h3>Mental Health Leave Law</h3><p>5 paid mental health days per year in every organization with 10+ employees. No questions asked. Legally enforceable.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">04</div><div><h3>Internship Pay Mandate</h3><p>Minimum ₹8,000/month for any internship lasting over 4 weeks. Unpaid internships — banned. Skills ≠ free labour.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">05</div><div><h3>AI & Future Skills Fund</h3><p>Free government-certified AI, data science, and green tech courses for all graduates. Because the future doesn't wait for NEET counseling.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">06</div><div><h3>Hostel/PG Rent Control</h3><p>Rent regulation in college cities. Affordable student housing within 5km of top colleges. No more ₹12,000/month for a PG in Kota.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">07</div><div><h3>Electoral Reform Now</h3><p>Mandatory young candidate quota (under 35) in every constituency. Voting age for local bodies: 16. Let us shape our future.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">08</div><div><h3>Anti-Unemployment Insurance</h3><p>6-month unemployment benefit — 40% of last salary — for anyone who loses a job involuntarily. No sermons. Just support.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">09</div><div><h3>Female Safety Fast Track</h3><p>90-day verdict in gender violence cases. 24×7 SOS police response in all cities. Night transport subsidy for women.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">10</div><div><h3>Carbon Accountability Bill</h3><p>Corporate carbon tax — revenue goes to climate adaptation fund controlled by a Youth Climate Council. Not just promises at COP.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">11</div><div><h3>Internet as Fundamental Right</h3><p>Article 19A amendment — internet access = free speech. Internet shutdowns require judicial approval within 24 hours or auto-reversed.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">12</div><div><h3>Caste Discrimination Act 2.0</h3><p>Updated anti-caste discrimination law for digital spaces, workplaces, and campus life. Zero tolerance. Fast-track tribunal.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">13</div><div><h3>Skill India — Actually Skilled</h3><p>Industry-designed curriculum. Every ITI tied to a placement partner. Certification recognized internationally. No certificate without a job pathway.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">14</div><div><h3>Affordable Healthcare for 18–35</h3><p>Dedicated Ayushman Bharat tier for 18–35 with ₹5 lakh cover — including mental health, dental, and OPD. Not just hospitalization.</p></div></div>
+    <div class="sol-card reveal"><div class="sol-num">15</div><div><h3>No Hate Speech Monetization</h3><p>Government advertising cannot fund channels with documented hate speech. Tax benefits removed from media houses running divisive propaganda.</p></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="about-logo-lg">AIGP</div>
+      <h2>All India GenZ Party</h2>
+      <div class="sub">EST. 2024 · NEW DELHI, INDIA</div>
+      <div class="about-triline"></div>
+      <div class="about-facts">
+        <div class="fact-box"><div class="f-num">28</div><div class="f-label">States Active</div></div>
+        <div class="fact-box"><div class="f-num">50+</div><div class="f-label">Youth Leaders</div></div>
+        <div class="fact-box"><div class="f-num">0</div><div class="f-label">Jumlas Promised</div></div>
+        <div class="fact-box"><div class="f-num">∞</div><div class="f-label">Hope Remaining</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title" style="font-size: 32px;">Born From Frustration.<br>Built With Purpose.</h2>
+      <p style="color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 20px;">
+        AIGP was born in the comment sections, campus protests, Instagram infographics, and WhatsApp debates that established parties tried to silence. We are engineers who couldn't find jobs, activists who were called "urban naxals," students who watched their exam papers leak three times.
+      </p>
+      <p style="color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 24px;">
+        We are the generation that grew up with demonetization, GST confusion, COVID lockdowns, and 20% unemployment — and we decided to stop scrolling and start governing.
+      </p>
+      <div class="values">
+        <div class="value-row reveal">
+          <div class="value-dot"></div>
+          <div><h4>Evidence Over Ideology</h4><p>Our policies are data-driven, peer-reviewed, and updated when proven wrong. No ego. Just outcomes.</p></div>
+        </div>
+        <div class="value-row g reveal">
+          <div class="value-dot"></div>
+          <div><h4>Radical Transparency</h4><p>Every rupee of party fund, every meeting minute, every donor name — public. Always.</p></div>
+        </div>
+        <div class="value-row reveal">
+          <div class="value-dot"></div>
+          <div><h4>Unity in Diversity</h4><p>We are Hindu, Muslim, Dalit, OBC, North, South, East, West. We don't divide — we multiply.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <h2>Tum Bhi Aa Jao! 🇮🇳</h2>
+  <p>India's future is too important to leave to WhatsApp forwards and 56-inch speeches. Sign up. Show up. Vote them out.</p>
+  <div class="join-form">
+    <input type="email" placeholder="Enter your email to join AIGP">
+    <button class="btn-dark">Join the Movement</button>
+  </div>
+  <p style="font-size:12px; opacity:0.6; margin-top:16px;">No spam. No godi. Just GenZ politics done right.</p>
+</section>
+
+<!-- FOOTER -->
+<div class="tribar-footer"></div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="emblem-sm">AIGP</div>
+      <span>All India GenZ Party © 2024</span>
+    </div>
+    <div class="footer-links">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#names">Our Badges</a>
+      <a href="#about">About</a>
+      <a href="#join">Join</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    Made by the Andolan Jivis, Toolkit Gang, Urban Naxals, Baal Buddhis, and Tukde Tukde Gang of India. &nbsp;|&nbsp; आवाज़ हमारी, बदलाव हमारा &nbsp;|&nbsp; AIGP is a satirical political concept website.
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+}, { threshold: 0.1 });
+reveals.forEach(r => obs.observe(r));
+
+document.querySelector('.join-form button').addEventListener('click', () => {
+  const inp = document.querySelector('.join-form input');
+  if (inp.value && inp.value.includes('@')) {
+    inp.value = '';
+    inp.placeholder = '✅ Welcome to AIGP! GenZ zindabad!';
+    setTimeout(() => inp.placeholder = 'Enter your email to join AIGP', 3000);
+  } else {
+    inp.placeholder = 'Please enter a valid email!';
+    setTimeout(() => inp.placeholder = 'Enter your email to join AIGP', 2000);
+  }
+});
+</script>
+</body>
+</html>
